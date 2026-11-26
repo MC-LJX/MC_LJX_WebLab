@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>手工书皮制作工作坊 · Handmade Book Cover</title>
+    <style>
+        /* 页面整体：天空浅蓝背景 + 居中布局（用 text-align 和 inline-block，不用 margin/padding/border） */
+        body {
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            background-color: #E6F3FF;
+            color: #28404d;
+            text-align: center;
+        }
+
+        /* 题目要求必须保留的 .page 样式，除 background-color 外不修改 */
+        .page {
+            display: inline-block;
+            background-color: #fefaf5;
+            box-shadow: 0 0 30px rgba(80, 58, 35, 0.25);
+            text-align: left;
+            max-width: 720px;
+        }
+
+        /* 群组选择器：统一标题的颜色与字间距 */
+        h1, h2, h3, h4, h5, h6 {
+            color: #285a72;
+            letter-spacing: 1px;
+        }
+
+        /* 主标题缩小字号并收紧字距，让长标题保持在一行内 */
+        h1 {
+            font-size: 26px;
+            letter-spacing: 0;
+        }
+
+        /* 类选择器：居中与右对齐 */
+        .center {
+            text-align: center;
+        }
+
+        .right {
+            text-align: right;
+        }
+
+        /* 长句的最后一行居中，前面的行仍保持右对齐 */
+        .center-last {
+            text-align: right;
+            text-align-last: center;
+        }
+
+        /* 只作用在 p 标签、id 为 intro */
+        /* 说明：p#intro 只匹配 <p id="intro">，不会影响 <h2 id="intro"> */
+        p#intro {
+            font-size: 140%;
+            font-weight: bold;
+            color: #c6493b;
+        }
+
+        /* 活动介绍的普通段落：通过行高与字间距来增强视觉舒适度（不用 padding/margin） */
+        .intro-text {
+            line-height: 1.7;
+            letter-spacing: 0.5px;
+        }
+
+        /* 表格所在区域标题 */
+        .section-title {
+            text-align: center;
+        }
+
+        /* 表格基础样式：用背景色和行高区分层次，不用 border/padding/margin */
+        table {
+            width: 100%;
+            background-color: #eaf6ff;
+            font-size: 90%;
+        }
+
+        th {
+            background-color: #cbe8fb;
+            font-weight: bold;
+            text-align: left;
+            line-height: 2.2;
+        }
+
+        td {
+            line-height: 2.0;
+        }
+
+        /* 斑马纹行效果，让表格更易读 */
+        table tr:nth-child(even) {
+            background-color: #e3f2fc;
+        }
+
+        /* 鼠标移入整行高亮显示 */
+        table tr:hover {
+            background-color: #cfe4f2;
+        }
+
+        /* 后代选择器：div 里的 table 里的 a
+           只突出显示材料表中的链接，不影响其他链接 */
+        div table a {
+            font-weight: bold;
+            font-size: 110%;
+            color: #1f6280;
+        }
+
+        /* 全局链接伪类样式 */
+        a:link {
+            color: #1f6f8f;
+            text-decoration: none;
+        }
+
+        a:visited {
+            color: #5f7180;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #1373a8;
+            text-decoration: underline;
+        }
+
+        a:active {
+            color: #9d3550;
+            text-decoration: underline;
+        }
+
+        /* 带类名的链接：重点与次要链接 */
+        a.red:link {
+            color: #d24a35;
+        }
+
+        a.red:active {
+            color: #8c2f2f;
+        }
+
+        a.blue:link {
+            color: #2f6f9f;
+        }
+
+        a.blue:active {
+            color: #6a4bb0;
+        }
+
+        /* 段落首字放大 + 特别颜色，营造杂志风排版感 */
+        p::first-letter {
+            font-size: 180%;
+            color: #2f7893;
+        }
+
+        /* div 的第一行高亮
+           底部公告区的第一行会格外醒目，其他 div 第一行也会略微强调 */
+        div::first-line {
+            color: #b04832;
+            font-weight: bold;
+        }
+
+        /* 底部公告文字略小，让层次更清晰 */
+        .notice {
+            font-size: 90%;
+            line-height: 1.6;
+        }
+
+        /* 小分隔线：用背景渐变模拟，无 border */
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, rgba(40,90,114,0), rgba(40,90,114,0.6), rgba(40,90,114,0));
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+
+    <!-- 顶部标题区 -->
+    <h1 class="center">手工书皮制作工作坊 · Handmade Book Cover</h1>
+
+    <div class="divider"></div><br>
+
+    <!-- 活动介绍区 -->
+    <div>
+        <!-- 这个 h2 使用 id="intro"，但样式只写了 p#intro，所以它显示为普通 h2 -->
+        <h2 id="intro" class="center">本周主题：为爱书做一件手工外套</h2>
+
+        <p class="intro-text center-last">
+            本周日下午两点，书店将开放手工工作台，提供纸张、衬布与装订工具，带你亲手完成一本独一无二的手工书皮。
+        </p>
+
+        <p class="intro-text center">
+            从选纸、裁剪到折叠贴合，无需经验即可上手；现场老师会演示基础 craft 技法，你只需带上一本喜欢尺寸的书。
+        </p>
+
+        <!-- 这个 p 使用 id="intro"，会被 p#intro 高亮处理 -->
+        <p id="intro">
+            本场材料按人份准备，席位有限，报名成功后会通过短信确认，请务必填写可联系的手机号。
+        </p>
+    </div>
+
+    <br><div class="divider"></div><br>
+
+    <!-- 活动材料信息表格区 -->
+    <div>
+        <h3 class="section-title">活动材料清单</h3>
+
+        <table>
+            <tr>
+                <th>材料名称</th>
+                <th>规格建议</th>
+                <th>用途说明</th>
+            </tr>
+            <tr>
+                <td><a href="https://example.com/paper">环保牛皮纸</a></td>
+                <td>A4 / 150g</td>
+                <td>制作封面外层，耐磨耐折</td>
+            </tr>
+            <tr>
+                <td>棉麻衬布</td>
+                <td>20cm × 30cm</td>
+                <td>加固书脊，提升开合手感</td>
+            </tr>
+            <tr>
+                <td>水溶性白胶</td>
+                <td>50ml</td>
+                <td>粘贴纸面与衬布，干后透明</td>
+            </tr>
+            <tr>
+                <td>装饰贴纸</td>
+                <td>可选</td>
+                <td>为封面做个性化点缀</td>
+            </tr>
+        </table>
+    </div>
+
+    <br><div class="divider"></div><br>
+
+    <!-- 页面链接区：这里的链接样式不会被 div table a 放大字号，因为不在 table 里 -->
+    <div>
+        <div class="center">
+            <p>
+                <a class="red" href="https://hongchenwusdnu.github.io/bookstore/job4.html">查看往期活动照片</a><br>
+                <a class="blue" href="https://mc-ljx.github.io/MC_LJX_WebLab/work2/li-0113-work2.html">在线咨询活动详情</a>
+            </p>
+        </div>
+    </div>
+
+    <br><div class="divider"></div><br>
+
+    <!-- 底部公告区：第一行被 div::first-line 强调 -->
+    <div class="notice">
+        书店地址：文化路 66 号，地铁一号线“书城站”B 口出后步行五分钟。<br>
+        工作坊时间：周六 14:00 - 16:00，请提前十五分钟到场签到。<br>
+        温馨提醒：现场提供基础工具，如需定制尺寸请携带一本常用书籍。
+    </div>
+
+    <br>
+
+</div>
+
+</body>
+</html>
